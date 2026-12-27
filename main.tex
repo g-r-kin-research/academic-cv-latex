@@ -1,0 +1,249 @@
+% Academic Curriculum Vitae Template in LaTeX
+% Author: @g-r-kin-research (2026)
+% Note: Document design and LaTeX implementation created from scratch; section structure inspired by Dr. Lace Padilla's academic CV guide. AI assisted with privacy auditing and list spacing refinements.
+
+\documentclass[12pt, letterpaper]{article}
+
+% ==========================================================
+% DO NOT EDIT ABOVE \begin{document} (Packages & Setup)
+% ==========================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\pdfgentounicode=1
+\input{glyphtounicode}
+
+\usepackage[
+    margin=0.5in,
+    top=0.5in,
+    headheight=21pt, 
+    headsep=8pt
+]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage{mathptmx} % Times-compatible serif typography
+\usepackage{fancyhdr}
+
+\setlength{\parindent}{0pt}
+
+% Section Heading Formatting (with orphan prevention)
+\titleformat{\section}
+  {\needspace{4\baselineskip}\fontsize{14}{16}\selectfont\bfseries\uppercase}
+  {}{0em}{}[\titlerule]
+
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+
+% ==========================================================
+% UNIFIED LIST ALIGNMENT (All 3 lists align at 1.8em)
+% ==========================================================
+
+% 1. Enumerated List (Journal Articles, Proceedings, Books, Talks, Posters)
+\newlist{bibenum}{enumerate}{1}
+\setlist[bibenum]{
+    label=\arabic*.,
+    leftmargin=1.8em,
+    labelwidth=1.3em,
+    labelsep=0.5em,
+    align=right,
+    itemsep=3pt,
+    parsep=0pt,
+    topsep=2pt,
+    partopsep=0pt
+}
+
+% 2. Bulleted List (Honours, Service, Teaching, Advising, Memberships, Press)
+\newlist{cvbullet}{itemize}{1}
+\setlist[cvbullet]{
+    label=\textbullet,
+    leftmargin=1.8em,
+    labelwidth=1.3em,
+    labelsep=0.5em,
+    align=right,
+    itemsep=3pt,
+    parsep=0pt,
+    topsep=2pt,
+    partopsep=0pt
+}
+
+% 3. Unbulleted List with Identical 1.8em Horizontal Indent (Education, Appointments, Grants)
+\newlist{cvplain}{itemize}{1}
+\setlist[cvplain]{
+    label={},
+    leftmargin=1.8em,
+    labelwidth=0pt,
+    labelsep=0pt,
+    itemsep=3pt,
+    parsep=0pt,
+    topsep=2pt,
+    partopsep=0pt
+}
+
+% Hyphenation Control
+\sloppy
+
+% Clickable Hyperlinks & PDF Metadata
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdftitle={Academic CV Template in LaTeX},
+    pdfauthor={g-r-kin-research},
+    pdfsubject={Academic Curriculum Vitae Template}
+]{hyperref}
+\urlstyle{same}
+
+% ==========================================================
+
+\begin{document}
+\thispagestyle{empty}
+
+% --- PAGE STYLE & RUNNING HEADER SETUP ---
+\pagestyle{fancy}
+\fancyhf{} 
+% Automatically displays running header ONLY on page 2 and onward
+\fancyhead[L]{\ifnum\value{page}>1 Your Full Name \fi} 
+\fancyhead[R]{\ifnum\value{page}>1 \thepage\fi}
+\renewcommand{\headrulewidth}{0pt}
+
+% --- HEADER ---
+\begin{center}
+    {\huge \textbf{Your Full Name}} \\[3pt]
+    Department/Field | \href{mailto:yourname@example.com}{Email Address} | \href{https://example.com}{Academic Website} | \href{https://google.com}{Google Scholar} | \href{https://linkedin.com}{LinkedIn} | \href{https://github.com}{GitHub}
+\end{center}
+
+\section{Education}
+\begin{cvplain}
+    \item Ph.D. in Field, University Name, Year
+    \item M.S./M.A. in Field, University Name, Year
+    \item B.S./B.A. in Field, University Name, Year
+\end{cvplain}
+
+\section{Academic Appointments}
+\begin{cvplain}
+    \item \textbf{Title}, Department, University Name, Years
+    \item \textbf{Title}, Department, University Name, Years
+\end{cvplain}
+
+\section{Other Professional Experience (Optional)}
+\begin{cvplain}
+    \item \textbf{Role}, Organization, Years 
+\end{cvplain}
+
+\section{Externally Funded Grants}
+\begin{cvplain}
+    \item \textbf{Funding Agency} \\
+    Title: ``[Grant Title]'' \\
+    Role: [PI / Co-PI / Subcontract] \\
+    Amount: \$[Amount] \\
+    Years: [Years]
+\end{cvplain}
+
+\section{Internally Funded Grants}
+\begin{cvplain}
+    \item \textbf{Institution / Program}, ``[Project Title]'', \$[Amount], Year
+\end{cvplain}
+
+\section{Honours \& Awards}
+\begin{cvbullet}
+    \item Award Name, Organization, Year
+    \item Award Name, Organization, Year
+\end{cvbullet}
+
+\section{Journal Articles}
+\textit{(* indicates graduate student mentee)}
+\begin{bibenum}
+    \item Author(s). (Year). Title. \textit{Journal Name}, Volume(Issue), Pages.
+    \item Author(s). (Year). Title. \textit{Journal Name}, Volume(Issue), Pages.
+\end{bibenum}
+
+\vspace{4pt}
+\textbf{In Press}
+\begin{bibenum}
+    \item Author(s). (Year). Title. \textit{Journal Name} (in press).
+\end{bibenum}
+
+\section{Conference Proceedings}
+\begin{bibenum}
+    \item Author(s). (Year). Title. \textit{Conference Name}.
+\end{bibenum}
+
+\section{Manuscripts Under Review}
+\begin{bibenum}
+    \item Author(s). (Year). Title. Manuscript under review.
+\end{bibenum}
+
+\section{Books \& Chapters}
+\begin{bibenum}
+    \item Author(s). (Year). \textit{Book Title}. Publisher.
+    \item Author(s). (Year). Chapter title. In \textit{Book Title} (pp. xx--xx).
+\end{bibenum}
+
+\section{Workshop Papers \& Extended Abstracts}
+\begin{bibenum}
+    \item Author(s). (Year). Title. \textit{Workshop Name}.
+\end{bibenum}
+
+\section{Government \& Technical Reports (Optional)}
+\begin{bibenum}
+    \item Author(s). (Year). Title. Organization.
+\end{bibenum}
+
+\section{Invited Talks}
+\begin{bibenum}
+    \item Title. Venue, Location, Year.    
+\end{bibenum}
+
+\section{Conference Talks \& Panels}
+\begin{bibenum}
+    \item Title. Conference, Location, Year.
+\end{bibenum}
+
+\section{Poster Presentations}
+\begin{bibenum}
+    \item Title. Conference, Location, Year.
+\end{bibenum}
+
+\section{Professional Service}
+\textbf{Editorial Roles}
+\begin{cvbullet}
+    \item Role, Journal, Years
+\end{cvbullet}
+
+\vspace{4pt}
+\textbf{Conference Service}
+\begin{cvbullet}
+    \item Role, Conference, Years
+\end{cvbullet}
+
+\section{Teaching Experience}
+\textbf{University Name}
+\begin{cvbullet}
+    \item Course Number: Course Title, Term/Year
+\end{cvbullet}
+
+\section{Advising \& Mentorship}
+\begin{cvbullet}
+    \item Ph.D. Students: Name(s), Years
+    \item M.S./Undergraduate Researchers: Name(s), Years
+\end{cvbullet}
+
+\section{Professional Memberships}
+\begin{cvbullet}
+    \item Organization
+    \item Organization
+\end{cvbullet}
+
+\section{Press \& Media}
+\begin{cvbullet}
+    \item Outlet. Title. Year.
+\end{cvbullet}
+
+\vspace{8pt}
+\noindent\rule{\linewidth}{0.5pt}
+\begin{center}
+    \textit{Last updated: [Month Year]}
+\end{center}
+
+\end{document}
